@@ -1,25 +1,40 @@
 <?php
-// Cek apakah tombol kirim sudah ditekan
-if ($_SERVER["REQUEST_METHOD"]=="POST"){
+require_once "./config/db_conn.php";
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama = $_POST['nama'];
     $laporan = $_POST['laporan'];
 
-    echo "<div style='color:green;'><b>Sukses!</b> Laporan dari <b>$nama</b> telah diterima:<i>$laporan</i></div><hr>";
+    $query = "INSERT INTO pengaduan (nama, laporan) VALUES ('$nama', '$laporan')";
+    $run = mysqli_query($koneksi, $query);
+
+    if ($run) {
+        echo "<div style='color: green;'>
+            <b>Sukses!</b> 
+            Laporan berhasil disimpan ke database
+            <hr>
+        </div>";
+    } else {
+        echo "Error: " . mysqli_error($koneksi);
+    }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Sistem Pengaduan - helpdesk</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pengaduan - Helpdesk</title>
 </head>
 <body>
     <h1>Kirim Laporan Pengaduan</h1>
     <form method="post">
-        <label>Nama anda:</label><br>
-        <input type="text" name="nama" placeholder="Masukan nama..."><br><br>
+        <label for="nama">Nama Anda: </label>
+        <input type="text" name="nama" id="" placeholder="Masukkan nama..."><br><br>
 
-        <label>Isi Laporan:</label><br>
-        <textarea name="laporan" placeholder="Tuliskan kendala Anda di sini..."></textarea><br><br>
+        <label for="laporan">Isi Laporan: </label>
+        <textarea name="laporan" id="" placeholder="Tulis kendala Anda di sini..."></textarea><br><br>
 
         <button type="submit">Kirim Sekarang</button>
     </form>
